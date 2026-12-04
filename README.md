@@ -152,6 +152,17 @@ curl http://localhost:8080/api/info
 }
 ```
 
+Statistics (endpoint added by my partner, student ID 79831):
+```
+curl http://localhost:8080/api/customers/statistics
+```
+```json
+{
+  "totalCustomers" : 4,
+  "contributorStudentId" : "79831"
+}
+```
+
 All these requests are also in the file `requests.http` (can be run from IntelliJ IDEA).
 
 ## Screenshots
@@ -160,5 +171,5 @@ Screenshots from testing are in the [doc](doc) folder.
 
 ## Pull Requests
 
-- Partner's PR merged into my repository (statistics endpoint): TODO link
-- My PR merged into partner's repository: TODO link
+- Partner's PR merged into my repository (statistics endpoint): https://github.com/vistula-team-project-79836/First-Java-CRUD-REST/pull/1
+- My PR merged into partner's repository: https://github.com/vistula-team-project-79831/First-Java-CRUD-REST/pull/1
