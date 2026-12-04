@@ -26,6 +26,11 @@ public class CustomerService {
         return customerRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
     }
 
+    // total number of customers, counted in the database
+    public long count() {
+        return customerRepository.count();
+    }
+
     public Optional<Customer> getById(Long id) {
         return customerRepository.findById(id);
     }

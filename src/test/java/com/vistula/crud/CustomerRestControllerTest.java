@@ -105,4 +105,27 @@ class CustomerRestControllerTest {
                 .andExpect(jsonPath("$.applicationName").value("First-Java-CRUD-REST"))
                 .andExpect(jsonPath("$.version").value("1.0.0"));
     }
+
+    @Test
+    void statisticsEndpoint() throws Exception {
+        mockMvc.perform(get("/api/customers/statistics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCustomers").value(4))
+                .andExpect(jsonPath("$.contributorStudentId").value("79831"));
+    }
+
+    @Test
+    void statisticsChangesAfterAddingCustomer() throws Exception {
+        String json = """
+                {"firstName": "Anna", "lastName": "Nowak", "email": "anna.nowak@example.com"}
+                """;
+
+        mockMvc.perform(post("/api/customers").contentType(MediaType.APPLICATION_JSON).content(json))
+                .andExpect(status().isCreated());
+
+        // count is taken from the database, so it should go up by one
+        mockMvc.perform(get("/api/customers/statistics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCustomers").value(5));
+    }
 }
