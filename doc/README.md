@@ -2,7 +2,8 @@
 
 | File | What it shows |
 |------|---------------|
-| `01-app-running.png` | application started locally (console + GUI page) |
+| `01-app-running.png` | application started locally (console) |
+| `01b-gui.png` | web page of the application in the browser (GUI) |
 | `02-get-all.png` | GET /api/customers |
 | `03-get-by-id.png` | GET /api/customers/1 |
 | `04-post.png` | POST /api/customers - 201 Created |
